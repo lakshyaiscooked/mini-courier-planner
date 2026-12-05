@@ -1,0 +1,2 @@
+# Optional: needed only to regenerate charts/ with scripts/benchmark.py
+matplotlib>=3.7

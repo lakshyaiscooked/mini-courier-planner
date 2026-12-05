@@ -1,0 +1,16 @@
+dataset,parcels,locations,algorithm,median_seconds,repeats
+small,8,6,sorting,0.000016400,5
+small,8,6,knapsack,0.000047800,5
+small,8,6,dijkstra_all_pairs,0.000045000,5
+small,8,6,nearest_neighbor,0.000006300,5
+small,8,6,overall_planner,0.000143700,5
+medium,40,20,sorting,0.000114000,5
+medium,40,20,knapsack,0.001346700,5
+medium,40,20,dijkstra_all_pairs,0.000736100,5
+medium,40,20,nearest_neighbor,0.000041400,5
+medium,40,20,overall_planner,0.002318000,5
+large,120,40,sorting,0.000665400,5
+large,120,40,knapsack,0.009557100,5
+large,120,40,dijkstra_all_pairs,0.003932500,5
+large,120,40,nearest_neighbor,0.000144200,5
+large,120,40,overall_planner,0.015574300,5

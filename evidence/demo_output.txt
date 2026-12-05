@@ -1,0 +1,45 @@
+MINI-COURIER PLANNER
+Input: 8 parcels, 6 locations, 12 undirected roads
+Sorted by deadline, then value:
+  P005  deadline=2026-12-05 value= 43 weight= 3 destination=LOC_02
+  P007  deadline=2026-12-05 value= 15 weight= 9 destination=LOC_03
+  P006  deadline=2026-12-06 value= 17 weight= 4 destination=LOC_03
+  P004  deadline=2026-12-07 value= 40 weight= 5 destination=LOC_04
+  P001  deadline=2026-12-07 value= 34 weight= 9 destination=LOC_03
+  P002  deadline=2026-12-07 value= 19 weight= 5 destination=LOC_01
+  P003  deadline=2026-12-08 value= 23 weight= 1 destination=LOC_04
+  P008  deadline=2026-12-08 value= 13 weight= 7 destination=LOC_05
+
+Selected parcels (capacity 18):
+  P005 Parcel 005 (3 kg, value 43) -> LOC_02
+  P006 Parcel 006 (4 kg, value 17) -> LOC_03
+  P004 Parcel 004 (5 kg, value 40) -> LOC_04
+  P002 Parcel 002 (5 kg, value 19) -> LOC_01
+  P003 Parcel 003 (1 kg, value 23) -> LOC_04
+Packing total: 18 kg; value 142
+DP table dimensions: 9 rows x 19 capacity columns
+
+Weighted adjacency list:
+  DEPOT: LOC_01(4 km), LOC_02(9 km), LOC_04(8 km), LOC_05(2 km)
+  LOC_01: DEPOT(4 km), LOC_02(12 km), LOC_03(12 km), LOC_05(3 km)
+  LOC_02: DEPOT(9 km), LOC_01(12 km), LOC_03(8 km), LOC_04(15 km)
+  LOC_03: LOC_01(12 km), LOC_02(8 km), LOC_04(10 km), LOC_05(8 km)
+  LOC_04: DEPOT(8 km), LOC_02(15 km), LOC_03(10 km), LOC_05(7 km)
+  LOC_05: DEPOT(2 km), LOC_01(3 km), LOC_03(8 km), LOC_04(7 km)
+
+Dijkstra shortest paths used by the delivery tour:
+  DEPOT -> LOC_01: DEPOT -> LOC_01 (4.0 km)
+  LOC_01 -> LOC_04: LOC_01 -> LOC_05 -> LOC_04 (10.0 km)
+  LOC_04 -> LOC_03: LOC_04 -> LOC_03 (10.0 km)
+  LOC_03 -> LOC_02: LOC_03 -> LOC_02 (8.0 km)
+  LOC_02 -> DEPOT: LOC_02 -> DEPOT (9.0 km)
+
+Nearest Neighbor tour:
+  DEPOT -> LOC_01 -> LOC_04 -> LOC_03 -> LOC_02 -> DEPOT
+Total road distance: 41.0 km
+
+Measured component times (single demonstration run):
+  sorting: 0.032 ms
+  knapsack: 0.066 ms
+  dijkstra_all_pairs: 0.072 ms
+  nearest_neighbor: 0.017 ms
